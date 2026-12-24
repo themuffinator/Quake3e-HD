@@ -20,6 +20,10 @@ on:
 
   workflow_dispatch:
 
+concurrency:
+  group: ci-build-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   windows-msys:
     name: ${{ matrix.btype }} Windows-GCC ${{ matrix.arch }}
