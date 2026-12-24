@@ -27,6 +27,7 @@ concurrency:
 jobs:
   windows-msys:
     name: ${{ matrix.btype }} Windows-GCC ${{ matrix.arch }}
+    timeout-minutes: 180
     runs-on: windows-2022
     strategy:
       fail-fast: false
@@ -57,6 +58,7 @@ jobs:
 
     - uses: msys2/setup-msys2@v2
       with:
+        cache: true
         install: ${{ matrix.prefix }}-binutils ${{ matrix.prefix }}-make ${{ matrix.prefix }}-${{ matrix.cc }}
         msystem: ${{ matrix.msystem }}
         path-type: minimal
@@ -85,6 +87,7 @@ jobs:
 
   windows-msvc:
     name: ${{ matrix.btype }} Windows-MSVC ${{ matrix.arch }}
+    timeout-minutes: 180
     runs-on: windows-2022
     strategy:
       fail-fast: false
@@ -145,6 +148,7 @@ jobs:
         
   ubuntu-x86:
     name: ${{ matrix.btype }} Ubuntu ${{ matrix.arch }}
+    timeout-minutes: 180
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -200,6 +204,7 @@ jobs:
 
   macos-x86:
     name: ${{ matrix.btype }} macOS ${{ matrix.arch }}
+    timeout-minutes: 180
     runs-on: macos-latest
     strategy:
       fail-fast: false
@@ -241,6 +246,7 @@ jobs:
   create-testing:
     if: github.ref == 'refs/heads/master' && github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     needs: [windows-msys, windows-msvc, ubuntu-x86, macos-x86]
+    timeout-minutes: 180
     runs-on: ubuntu-latest
     steps:
       - name: Download Artifacts
@@ -273,6 +279,7 @@ jobs:
   update-release:
     if: ${{ github.event_name == 'release' }}
     needs: [windows-msys, windows-msvc, ubuntu-x86, macos-x86]
+    timeout-minutes: 180
     runs-on: ubuntu-latest
 
     strategy:
